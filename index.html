@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundación Zoe — Apadrina un niño, una familia, un futuro en Villavicencio</title>
+<meta name="description" content="Fundación Zoe conecta a personas y empresas con niños y familias de bajos recursos en Villavicencio, Colombia. Apadrina un niño, dos hermanos o una familia completa y ve tu impacto de cerca.">
+<link rel="canonical" href="https://fundacionzoe.org/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fundación Zoe — Apadrina un niño, una familia, un futuro">
+<meta property="og:description" content="Fundación Zoe conecta a personas y empresas con niños y familias de bajos recursos en Villavicencio, Colombia.">
+<meta property="og:url" content="https://fundacionzoe.org/">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Fundación Zoe",
+  "founder": {"@type": "Person", "name": "Carmen Arango"},
+  "foundingDate": "2021",
+  "address": {"@type": "PostalAddress", "addressLocality": "Villavicencio", "addressRegion": "Meta", "addressCountry": "CO"},
+  "description": "Fundación colombiana enfocada en niños y familias de bajos recursos en Villavicencio, con programas de apadrinamiento y trabajo comunitario."
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#FBF9FC;
+  --ink:#1A1620;
+  --ink-2:#6B6472;
+  --rose:#C81E5C;
+  --rose-deep:#7A1140;
+  --purple:#5B21B6;
+  --purple-deep:#3B1264;
+  --violet:#8B2FC9;
+  --pink:#FF4FA3;
+  --peach:#FFB37A;
+  --border:rgba(26,22,32,.08);
+  --card:#FFFFFF;
+  --grad-brand: linear-gradient(135deg, var(--rose) 0%, var(--purple) 55%, var(--violet) 100%);
+  --grad-warm: linear-gradient(120deg, var(--peach) 0%, var(--pink) 55%, var(--violet) 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+}
+a{color:inherit;text-decoration:none;}
+img,svg{max-width:100%;display:block;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+.wrap-narrow{max-width:760px;margin:0 auto;padding:0 24px;}
+
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;}
+h1{font-size:clamp(38px,6vw,66px);}
+h2{font-size:clamp(28px,4.2vw,42px);}
+h3{font-size:clamp(20px,2.4vw,24px);}
+p{color:var(--ink);}
+.lead{color:var(--ink-2);font-size:clamp(17px,1.8vw,20px);}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:16px;
+}
+.eyebrow::before{content:'';width:20px;height:2px;background:var(--grad-brand);border-radius:2px;}
+
+.grad-text{
+  background:var(--grad-brand);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+section{padding:clamp(72px,12vw,140px) 0;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+
+/* fade-up */
+.fade{opacity:0;transform:translateY(32px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);}
+.fade.in{opacity:1;transform:translateY(0);}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;font-size:16px;
+  padding:16px 32px;border-radius:100px;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,opacity .25s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--grad-brand);color:#fff;box-shadow:0 8px 24px rgba(122,17,64,.28);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(122,17,64,.36);}
+.btn-ghost{background:rgba(91,33,182,.07);color:var(--purple-deep);}
+.btn-ghost:hover{background:rgba(91,33,182,.13);}
+.btn-light{background:#fff;color:var(--purple-deep);}
+.btn-light:hover{transform:translateY(-2px);}
+.btn:focus-visible{outline:2px solid var(--purple);outline-offset:3px;}
+.btn-sm{padding:12px 22px;font-size:14.5px;}
+.btn-full{width:100%;}
+
+/* NAV */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:16px 0;
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+header.scrolled{border-bottom-color:var(--border);box-shadow:0 1px 24px rgba(26,22,32,.04);}
+nav.topnav{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.01em;flex-shrink:0;}
+.brand .logo-mark{width:34px;height:34px;flex-shrink:0;}
+.brand-name{white-space:nowrap;}
+.brand-name span{color:var(--rose);}
+.nav-links{display:none;gap:32px;font-weight:600;font-size:15px;color:var(--ink-2);}
+.nav-links a:hover{color:var(--ink);}
+@media(min-width:860px){.nav-links{display:flex;}}
+.nav-cta{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.nav-cta .btn{padding:11px 22px;font-size:14.5px;white-space:nowrap;}
+@media(max-width:410px){
+  .brand{font-size:15.5px;}
+  .brand .logo-mark{width:28px;height:28px;}
+  .nav-cta .btn{padding:10px 14px;font-size:13px;}
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;
+  padding:140px 0 80px;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-20%;right:-15%;width:70%;aspect-ratio:1;
+  background:radial-gradient(circle at 30% 30%, rgba(200,30,92,.16), transparent 60%),
+             radial-gradient(circle at 70% 70%, rgba(91,33,182,.14), transparent 60%);
+  filter:blur(10px);z-index:0;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-25%;left:-10%;width:55%;aspect-ratio:1;
+  background:radial-gradient(circle, rgba(255,179,122,.18), transparent 65%);
+  z-index:0;
+}
+.hero .wrap{position:relative;z-index:1;}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:56px;align-items:center;}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:48px;}}
+.hero-copy h1{margin-bottom:22px;}
+.hero-copy .lead{margin-bottom:32px;max-width:560px;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px;}
+.hero-trust{display:flex;flex-wrap:wrap;gap:28px;}
+.hero-trust .num{font-size:26px;font-weight:800;color:var(--purple-deep);}
+.hero-trust .lab{font-size:13px;color:var(--ink-2);}
+
+.hero-visual{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;}
+.hero-visual svg{width:100%;height:100%;}
+.hero-badge{
+  position:absolute;bottom:8%;left:0;
+  background:#fff;border-radius:20px;padding:16px 20px;
+  box-shadow:0 20px 48px rgba(26,22,32,.14);
+  display:flex;align-items:center;gap:12px;max-width:230px;
+}
+.hero-badge .dot{width:38px;height:38px;border-radius:12px;background:var(--grad-warm);flex-shrink:0;}
+.hero-badge .t{font-size:13px;font-weight:700;line-height:1.3;}
+.hero-badge .s{font-size:12px;color:var(--ink-2);}
+
+/* STATS BAR */
+.stats{background:var(--bg-soft);padding:56px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;text-align:center;}
+@media(min-width:720px){.stats-grid{grid-template-columns:repeat(4,1fr);}}
+.stat-num{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.02em;}
+.stat-num span{background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stat-lab{font-size:13.5px;color:var(--ink-2);margin-top:4px;}
+.stats-note{text-align:center;font-size:12.5px;color:var(--ink-2);opacity:.75;margin-top:28px;}
+
+/* ABOUT / FOUNDER */
+.about-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;}
+@media(min-width:900px){.about-grid{grid-template-columns:.85fr 1.15fr;gap:64px;}}
+.founder-card{
+  position:relative;border-radius:28px;overflow:hidden;
+  aspect-ratio:4/5;background:var(--grad-brand);
+  display:flex;align-items:flex-end;padding:28px;
+}
+.founder-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.22), transparent 55%);
+}
+.founder-card .fc-inner{position:relative;z-index:1;color:#fff;}
+.founder-card .fc-name{font-size:22px;font-weight:800;}
+.founder-card .fc-role{font-size:14px;opacity:.85;margin-top:2px;}
+.founder-quote{
+  font-size:clamp(19px,2.2vw,23px);font-weight:600;line-height:1.5;color:var(--ink);
+  margin-bottom:24px;letter-spacing:-.01em;
+}
+.founder-quote span{color:var(--rose);}
+.about-copy p{margin-bottom:16px;color:var(--ink-2);font-size:16px;}
+.about-copy strong{color:var(--ink);}
+
+/* PROGRAMS */
+.programs-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:720px){.programs-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1080px){.programs-grid{grid-template-columns:repeat(4,1fr);}}
+.program-card{
+  background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px 24px;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.program-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(26,22,32,.08);border-color:transparent;}
+.program-icon{
+  width:48px;height:48px;border-radius:14px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--grad-brand);
+}
+.program-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;}
+.program-card h3{font-size:18px;margin-bottom:8px;}
+.program-card p{font-size:14.5px;color:var(--ink-2);line-height:1.55;}
+
+/* PACKAGES */
+.pkg-wrap{background:var(--bg-soft);}
+.pkg-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+@media(min-width:720px){.pkg-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1140px){.pkg-grid{grid-template-columns:repeat(4,1fr);}}
+.pkg-card{
+  background:#fff;border-radius:26px;padding:32px 26px;
+  border:1px solid var(--border);position:relative;display:flex;flex-direction:column;
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;
+}
+.pkg-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(26,22,32,.1);}
+.pkg-card.featured{border:none;background:var(--grad-brand);color:#fff;}
+.pkg-badge{
+  position:absolute;top:-13px;left:26px;background:var(--grad-warm);color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  padding:6px 14px;border-radius:100px;
+}
+.pkg-emoji{width:44px;height:44px;border-radius:12px;background:rgba(91,33,182,.08);display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:22px;}
+.pkg-card.featured .pkg-emoji{background:rgba(255,255,255,.18);}
+.pkg-card h3{font-size:19px;margin-bottom:6px;}
+.pkg-sub{font-size:13.5px;color:var(--ink-2);margin-bottom:18px;}
+.pkg-card.featured .pkg-sub{color:rgba(255,255,255,.8);}
+.pkg-price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;}
+.pkg-price .amt{font-size:30px;font-weight:900;letter-spacing:-.02em;}
+.pkg-price .per{font-size:13px;color:var(--ink-2);}
+.pkg-card.featured .pkg-price .per{color:rgba(255,255,255,.75);}
+.pkg-suggested{font-size:11.5px;color:var(--ink-2);margin-bottom:20px;opacity:.8;}
+.pkg-card.featured .pkg-suggested{color:rgba(255,255,255,.7);}
+.pkg-list{list-style:none;margin-bottom:26px;flex-grow:1;}
+.pkg-list li{display:flex;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid var(--border);color:var(--ink-2);}
+.pkg-list li:first-child{border-top:none;}
+.pkg-card.featured .pkg-list li{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.92);}
+.pkg-list li svg{width:16px;height:16px;flex-shrink:0;stroke:var(--rose);stroke-width:2.4;margin-top:2px;}
+.pkg-card.featured .pkg-list li svg{stroke:#fff;}
+.pkg-card .btn{width:100%;}
+.pkg-card.featured .btn-primary{background:#fff;color:var(--purple-deep);box-shadow:none;}
+.pkg-card.featured .btn-primary:hover{transform:translateY(-2px);background:#fff;}
+
+.pkg-note{
+  margin-top:36px;text-align:center;font-size:13.5px;color:var(--ink-2);
+}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:1fr;gap:32px;counter-reset:step;}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);}}
+.step{position:relative;padding-left:0;}
+.step-num{
+  width:44px;height:44px;border-radius:50%;background:var(--grad-brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;
+  margin-bottom:18px;
+}
+.step h3{font-size:18px;margin-bottom:8px;}
+.step p{font-size:14.5px;color:var(--ink-2);}
+
+/* TRANSPARENCY */
+.trans-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:800px){.trans-grid{grid-template-columns:repeat(3,1fr);}}
+.trans-card{border:1px solid var(--border);border-radius:20px;padding:26px;}
+.trans-card svg{width:26px;height:26px;stroke:var(--rose);stroke-width:1.8;fill:none;margin-bottom:14px;}
+.trans-card h3{font-size:16.5px;margin-bottom:8px;}
+.trans-card p{font-size:14px;color:var(--ink-2);}
+
+/* CORPORATE CTA */
+.corp{
+  border-radius:32px;overflow:hidden;position:relative;
+  background:var(--grad-brand);padding:clamp(40px,7vw,72px);color:#fff;
+  display:grid;grid-template-columns:1fr;gap:32px;align-items:center;
+}
+@media(min-width:900px){.corp{grid-template-columns:1.3fr .7fr;}}
+.corp::before{
+  content:'';position:absolute;top:-30%;right:-10%;width:50%;aspect-ratio:1;
+  background:radial-gradient(circle, rgba(255,255,255,.16), transparent 65%);
+}
+.corp h2{color:#fff;margin-bottom:16px;position:relative;}
+.corp p{color:rgba(255,255,255,.85);position:relative;margin-bottom:0;font-size:16px;max-width:520px;}
+.corp-actions{position:relative;display:flex;flex-direction:column;gap:12px;}
+
+/* FAQ */
+.faq-item{border-top:1px solid var(--border);padding:24px 0;}
+.faq-item:last-child{border-bottom:1px solid var(--border);}
+.faq-item summary{
+  list-style:none;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-weight:700;font-size:16.5px;
+}
+.faq-item summary::-webkit-details-marker{display:none;}
+.faq-item summary .chev{transition:transform .25s ease;flex-shrink:0;}
+.faq-item[open] summary .chev{transform:rotate(180deg);}
+.faq-item summary .chev svg{width:18px;height:18px;stroke:var(--ink-2);}
+.faq-a{margin-top:14px;color:var(--ink-2);font-size:15.5px;max-width:640px;}
+.faq-item summary:focus-visible{outline:2px solid var(--purple);outline-offset:4px;border-radius:4px;}
+
+/* FINAL CTA */
+.final{text-align:center;}
+.final .wrap-narrow h2{margin-bottom:18px;}
+.final .lead{margin:0 auto 36px;}
+.final-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
+
+/* FOOTER */
+footer{padding:56px 0 40px;border-top:1px solid var(--border);background:var(--bg-soft);}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:36px;}
+@media(min-width:800px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr;}}
+.footer-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-bottom:12px;}
+.footer-brand .logo-mark{width:30px;height:30px;}
+footer p.f-desc{font-size:14px;color:var(--ink-2);max-width:320px;}
+.footer-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin-bottom:16px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{font-size:14.5px;color:var(--ink);}
+.footer-col a:hover{color:var(--rose);}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;border-top:1px solid var(--border);font-size:13px;color:var(--ink-2);}
+
+/* WhatsApp floating button */
+.wa-float{
+  position:fixed;bottom:22px;right:22px;z-index:90;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(37,211,102,.4);
+  transition:transform .2s ease;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:28px;height:28px;fill:#fff;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav class="topnav">
+      <a href="#top" class="brand">
+        <svg class="logo-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navG1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C81E5C"/><stop offset="100%" stop-color="#7A1140"/>
+            </linearGradient>
+            <linearGradient id="navG2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8B2FC9"/><stop offset="100%" stop-color="#3B1264"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 38 C38 18, 8 22, 8 45 C8 62, 28 70, 50 88 C72 70, 92 62, 92 45 C92 22, 62 18, 50 38 Z" fill="url(#navG1)"/>
+          <path d="M50 38 C58 24, 92 26, 92 45 C92 62, 72 70, 50 88 Z" fill="url(#navG2)"/>
+        </svg>
+        <span class="brand-name">Fundación<span> Zoe</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#programas">Programas</a>
+        <a href="#paquetes">Apadrinar</a>
+        <a href="#empresas">Empresas</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#paquetes" class="btn btn-primary">Quiero apadrinar</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Fundación Zoe · Villavicencio, Colombia</span>
+        <h1>Apadrina un niño. <br>Transforma <span class="grad-text">una familia entera.</span></h1>
+        <p class="lead">Conectamos a personas y empresas que quieren aportar con niños y familias de bajos recursos en Villavicencio. Elige tu paquete de apadrinamiento y ve exactamente a dónde llega tu ayuda.</p>
+        <div class="hero-actions">
+          <a href="#paquetes" class="btn btn-primary">Ver paquetes de apadrinamiento</a>
+          <a href="#nosotros" class="btn btn-ghost">Conoce nuestra historia</a>
+        </div>
+        <div class="hero-trust">
+          <div><div class="num">5 años</div><div class="lab">de trabajo comunitario</div></div>
+          <div><div class="num">Villavicencio</div><div class="lab">Meta, Colombia</div></div>
+          <div><div class="num">100%</div><div class="lab">transparencia en el uso de fondos</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hG1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E23A72"/><stop offset="100%" stop-color="#7A1140"/>
+            </linearGradient>
+            <linearGradient id="hG2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9B3FDA"/><stop offset="100%" stop-color="#3B1264"/>
+            </linearGradient>
+            <linearGradient id="hG3" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFB37A"/><stop offset="50%" stop-color="#FF4FA3"/><stop offset="100%" stop-color="#8B2FC9"/>
+            </linearGradient>
+          </defs>
+          <path d="M200 150 C150 70, 40 90, 40 175 C40 250, 110 285, 200 360 C290 285, 360 250, 360 175 C360 90, 250 70, 200 150 Z" fill="url(#hG1)"/>
+          <path d="M200 150 C235 95, 360 100, 360 175 C360 250, 290 285, 200 360 Z" fill="url(#hG2)"/>
+          <path d="M200 220 C240 250, 300 260, 330 310 C300 345, 250 355, 205 358 C185 320, 185 260, 200 220 Z" fill="url(#hG3)" opacity="0.92"/>
+          <g fill="#ffffff" opacity="0.97">
+            <rect x="196" y="150" width="16" height="70" rx="8" transform="rotate(-6 204 150)"/>
+            <rect x="216" y="146" width="16" height="78" rx="8" transform="rotate(-2 224 146)"/>
+            <rect x="236" y="150" width="16" height="74" rx="8" transform="rotate(4 244 150)"/>
+            <rect x="255" y="160" width="15" height="62" rx="7.5" transform="rotate(10 262 160)"/>
+            <path d="M190 215 C190 195, 205 185, 225 188 C245 191, 268 198, 278 220 C286 238, 280 258, 258 262 C230 268, 200 255, 190 232 Z"/>
+          </g>
+        </svg>
+        <div class="hero-badge">
+          <div class="dot"></div>
+          <div>
+            <div class="t">Familia Ramírez</div>
+            <div class="s">Apadrinada desde 2024 · Barrio La Esperanza</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats fade">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div><div class="stat-num"><span>5</span></div><div class="stat-lab">años de labor social</div></div>
+      <div><div class="stat-num"><span>150+</span></div><div class="stat-lab">niños beneficiados</div></div>
+      <div><div class="stat-num"><span>40+</span></div><div class="stat-lab">familias acompañadas</div></div>
+      <div><div class="stat-num"><span>30+</span></div><div class="stat-lab">eventos comunitarios realizados</div></div>
+    </div>
+    <p class="stats-note">Cifras de referencia — se actualizan con los datos oficiales de la fundación.</p>
+  </div>
+</section>
+
+<!-- NOSOTROS / FUNDADORA -->
+<section class="fade" id="nosotros">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="founder-card">
+        <div class="fc-inner">
+          <div class="fc-name">Carmen Arango</div>
+          <div class="fc-role">Fundadora, Fundación Zoe</div>
+        </div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">Nuestra historia</span>
+        <p class="founder-quote">"Soñé con una fundación que no solo diera ayuda, sino que <span>caminara junto a cada familia</span> hasta verla salir adelante."</p>
+        <p>Hace 5 años, <strong>Carmen Arango</strong> fundó Fundación Zoe en Villavicencio con una idea simple: los niños y las familias de bajos recursos no necesitan solo donaciones puntuales, necesitan una comunidad que los acompañe de forma constante.</p>
+        <p>Con años de experiencia trabajando de la mano con comunidades vulnerables y organizando eventos comunitarios en el Meta, Carmen construyó Zoe como un puente: entre las familias que necesitan apoyo y las personas y empresas que quieren aportar, pero no siempre saben cómo hacerlo con claridad y confianza.</p>
+        <p>Hoy, Fundación Zoe canaliza donaciones hacia programas concretos de alimentación, educación, salud y bienestar emocional para niños y familias en Villavicencio.</p>
+        <a href="#paquetes" class="btn btn-ghost">Quiero ser parte de esta historia</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMAS -->
+<section class="fade" id="programas" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" style="justify-content:center;">Cómo ayudamos</span>
+      <h2>Un acompañamiento real, no solo una ayuda puntual</h2>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4-3-9-6.5-9-11.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9 3.5C21 14.5 16 18 12 21Z"/></svg></div>
+        <h3>Apadrinamiento familiar</h3>
+        <p>Conectamos a un padrino o madrina con un niño, un par de hermanos o una familia completa, con seguimiento continuo de su progreso.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4 3 8l9 4 9-4-9-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+        <h3>Educación y útiles escolares</h3>
+        <p>Apoyo con matrículas, uniformes, útiles y refuerzo escolar para que ningún niño se quede sin estudiar por falta de recursos.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h4l2-6 4 12 2-6h4"/></svg></div>
+        <h3>Alimentación y salud básica</h3>
+        <p>Mercados mensuales y jornadas de salud para las familias más vulnerables de Villavicencio y sus alrededores.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h-2v-2a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v2H3"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 20v-2a3 3 0 0 0-2.24-2.9M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Eventos comunitarios</h3>
+        <p>Jornadas, actividades recreativas y encuentros que fortalecen el tejido social de los barrios donde trabajamos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAQUETES -->
+<section class="fade pkg-wrap" id="paquetes">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" style="justify-content:center;">Apadrina hoy</span>
+      <h2>Elige a quién quieres ayudar</h2>
+      <p class="lead">Cada paquete incluye seguimiento del progreso del niño o familia apadrinada. Escribe por WhatsApp y coordinamos contigo el proceso completo.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <div class="pkg-emoji">🧒</div>
+        <h3>Apadrina 1 niño</h3>
+        <div class="pkg-sub">Acompaña el desarrollo de un solo niño</div>
+        <div class="pkg-price"><span class="amt">$60.000</span><span class="per">COP / mes</span></div>
+        <div class="pkg-suggested">Monto sugerido — flexible según tu posibilidad</div>
+        <ul class="pkg-list">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Alimentación mensual</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Útiles y apoyo escolar</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Acompañamiento psicosocial</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Reporte de progreso</li>
+        </ul>
+        <a href="https://wa.me/573175859478?text=Hola%2C%20quiero%20apadrinar%20a%20un%20ni%C3%B1o%20con%20Fundaci%C3%B3n%20Zoe" class="btn btn-primary" target="_blank" rel="noopener">Quiero apadrinar</a>
+      </div>
+
+      <div class="pkg-card featured">
+        <div class="pkg-badge">Más elegido</div>
+        <div class="pkg-emoji">👧🧒</div>
+        <h3>Apadrina 2 niños</h3>
+        <div class="pkg-sub">Ideal para mantener hermanos juntos</div>
+        <div class="pkg-price"><span class="amt">$100.000</span><span class="per">COP / mes</span></div>
+        <div class="pkg-suggested">Monto sugerido — flexible según tu posibilidad</div>
+        <ul class="pkg-list">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Todo lo del paquete individual</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Hermanos acompañados juntos</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Kit escolar completo</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Prioridad en eventos y actividades</li>
+        </ul>
+        <a href="https://wa.me/573175859478?text=Hola%2C%20quiero%20apadrinar%20a%20dos%20ni%C3%B1os%20con%20Fundaci%C3%B3n%20Zoe" class="btn btn-primary" target="_blank" rel="noopener">Quiero apadrinar</a>
+      </div>
+
+      <div class="pkg-card">
+        <div class="pkg-emoji">👨‍👩‍👧‍👦</div>
+        <h3>Apadrina una familia</h3>
+        <div class="pkg-sub">Apoyo integral para todo el núcleo familiar</div>
+        <div class="pkg-price"><span class="amt">$180.000</span><span class="per">COP / mes</span></div>
+        <div class="pkg-suggested">Monto sugerido — flexible según tu posibilidad</div>
+        <ul class="pkg-list">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Mercado mensual completo</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Educación para los niños del hogar</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Acompañamiento integral a la familia</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Participación en eventos comunitarios</li>
+        </ul>
+        <a href="https://wa.me/573175859478?text=Hola%2C%20quiero%20apadrinar%20a%20una%20familia%20con%20Fundaci%C3%B3n%20Zoe" class="btn btn-primary" target="_blank" rel="noopener">Quiero apadrinar</a>
+      </div>
+
+      <div class="pkg-card">
+        <div class="pkg-emoji">🏢</div>
+        <h3>Alianza empresarial</h3>
+        <div class="pkg-sub">Para empresas que quieren canalizar donaciones</div>
+        <div class="pkg-price"><span class="amt">A la medida</span></div>
+        <div class="pkg-suggested">Monto y alcance definidos junto a tu empresa</div>
+        <ul class="pkg-list">
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Informes de impacto periódicos</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Visibilidad de marca en eventos</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Jornadas de voluntariado corporativo</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Certificación de la donación</li>
+        </ul>
+        <a href="https://wa.me/573175859478?text=Hola%2C%20represento%20a%20una%20empresa%20interesada%20en%20una%20alianza%20con%20Fundaci%C3%B3n%20Zoe" class="btn btn-primary" target="_blank" rel="noopener">Hablar con la fundación</a>
+      </div>
+    </div>
+    <p class="pkg-note">¿Quieres donar un monto distinto o hacer un aporte único? <a href="https://wa.me/573175859478?text=Hola%2C%20quiero%20hacer%20una%20donaci%C3%B3n%20a%20Fundaci%C3%B3n%20Zoe" style="text-decoration:underline;color:var(--rose);" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y lo coordinamos contigo.</p>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="fade">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" style="justify-content:center;">Proceso</span>
+      <h2>Donar con claridad, en 3 pasos</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Elige tu paquete</h3>
+        <p>Un niño, dos niños, una familia o una alianza empresarial. Tú decides el nivel de compromiso.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Coordinamos por WhatsApp</h3>
+        <p>Te contactamos directamente para confirmar el aporte, el método de pago y responder tus preguntas.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Sigues el impacto</h3>
+        <p>Recibes actualizaciones periódicas sobre el niño, los hermanos o la familia que estás apoyando.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPARENCIA -->
+<section class="fade" style="background:var(--bg-soft);">
+  <div class="wrap">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" style="justify-content:center;">Confianza</span>
+      <h2>Transparencia en cada donación</h2>
+    </div>
+    <div class="trans-grid">
+      <div class="trans-card">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V7l8-4Z"/></svg>
+        <h3>Donación identificada</h3>
+        <p>Cada aporte se destina a un niño, hermanos o familia específica dentro de nuestros programas activos.</p>
+      </div>
+      <div class="trans-card">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        <h3>Reportes de impacto</h3>
+        <p>Compartimos avances periódicos con cada padrino y madrina sobre el niño o la familia apadrinada.</p>
+      </div>
+      <div class="trans-card">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 9 8 10 4.6-1 8-5 8-10V6l-8-4Z"/></svg>
+        <h3>5 años de trayectoria</h3>
+        <p>Trabajo continuo con comunidades de Villavicencio, con experiencia real en terreno, no solo en papel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPRESAS -->
+<section class="fade" id="empresas">
+  <div class="wrap">
+    <div class="corp">
+      <div>
+        <h2>¿Tu empresa quiere aportar de forma constante?</h2>
+        <p>Diseñamos alianzas a la medida para empresas que quieren canalizar sus donaciones hacia comunidades reales en Villavicencio, con informes de impacto y visibilidad de marca en nuestros eventos comunitarios.</p>
+      </div>
+      <div class="corp-actions">
+        <a href="https://wa.me/573175859478?text=Hola%2C%20represento%20a%20una%20empresa%20interesada%20en%20una%20alianza%20con%20Fundaci%C3%B3n%20Zoe" class="btn btn-light" target="_blank" rel="noopener">Agendar conversación →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="fade" id="faq">
+  <div class="wrap-narrow">
+    <div class="section-head">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de apadrinar</h2>
+    </div>
+
+    <details class="faq-item">
+      <summary>¿Cómo sé que mi donación llega realmente a un niño o familia?
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="faq-a">Cada apadrinamiento se asocia a un caso específico dentro de nuestros programas activos en Villavicencio, y te compartimos actualizaciones sobre su progreso.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Puedo apadrinar por un tiempo corto o cancelar cuando quiera?
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="faq-a">Sí. El apadrinamiento es voluntario y flexible. Puedes coordinar la duración y el monto directamente con la fundación por WhatsApp.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Los montos de los paquetes son fijos?
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="faq-a">Son montos de referencia. Si quieres aportar un valor distinto, uno único o en especie, escríbenos y lo ajustamos contigo.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Cómo pago mi apadrinamiento?
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="faq-a">Al escribirnos por WhatsApp te confirmamos los medios de pago disponibles (transferencia, consignación u otros) según tu ciudad.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>¿Fundación Zoe trabaja solo en Villavicencio?
+        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="faq-a">Nuestro trabajo está concentrado en Villavicencio y comunidades cercanas del Meta, donde tenemos experiencia directa y presencia constante.</div>
+    </details>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="final fade">
+  <div class="wrap-narrow">
+    <span class="eyebrow" style="justify-content:center;">Fundación Zoe</span>
+    <h2>Un niño, una familia, una comunidad a la vez.</h2>
+    <p class="lead">Carmen Arango y el equipo de Fundación Zoe llevan 5 años caminando junto a las familias de Villavicencio. Hoy puedes ser parte de esa historia.</p>
+    <div class="final-actions">
+      <a href="#paquetes" class="btn btn-primary">Ver paquetes de apadrinamiento</a>
+      <a href="https://wa.me/573175859478?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Fundaci%C3%B3n%20Zoe" class="btn btn-ghost" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="logo-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 38 C38 18, 8 22, 8 45 C8 62, 28 70, 50 88 C72 70, 92 62, 92 45 C92 22, 62 18, 50 38 Z" fill="url(#navG1)"/>
+            <path d="M50 38 C58 24, 92 26, 92 45 C92 62, 72 70, 50 88 Z" fill="url(#navG2)"/>
+          </svg>
+          <span>Fundación Zoe</span>
+        </div>
+        <p class="f-desc">Fundación colombiana enfocada en niños y familias de bajos recursos en Villavicencio, Meta. Fundada por Carmen Arango.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#programas">Programas</a></li>
+          <li><a href="#paquetes">Apadrinar</a></li>
+          <li><a href="#empresas">Empresas</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/573175859478" target="_blank" rel="noopener">WhatsApp: +57 317 585 9478</a></li>
+          <li><a href="#">Villavicencio, Meta, Colombia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fundación Zoe. Todos los derechos reservados.</span>
+      <span>Hecho con propósito en Villavicencio, Colombia.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573175859478?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Fundaci%C3%B3n%20Zoe" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.87 9.87 0 0 0 4.7 1.2h.01c5.46 0 9.9-4.45 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67a8.2 8.2 0 0 1 5.83 2.41 8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.25-8.25 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.14.82.84-3.06-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.55 3.7-8.24 8.26-8.24m-4.53 4.7c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.13.17 1.72 2.76 4.26 3.75 2.1.83 2.53.66 2.99.62.46-.04 1.48-.6 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.1-.23-.17-.48-.29-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.37-.78-1.87-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01Z"/></svg>
+</a>
+
+<script>
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', ()=>{
+  header.classList.toggle('scrolled', window.scrollY > 8);
+});
+
+const fades = document.querySelectorAll('.fade');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.1});
+fades.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
